@@ -1,7 +1,12 @@
 package com.example.StudentManagement.service;
 
+import com.example.StudentManagement.dto.EnrollmentResponse;
+import com.example.StudentManagement.dto.StudentRequest;
+import com.example.StudentManagement.dto.StudentResponse;
 import com.example.StudentManagement.entity.Department;
 import com.example.StudentManagement.entity.Student;
+import com.example.StudentManagement.exceptions.DuplicateResourceException;
+import com.example.StudentManagement.mapper.Mapper;
 import com.example.StudentManagement.repository.StudentRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -12,47 +17,55 @@ import java.util.List;
 public class StudentService {
     private final StudentRepository studentRepository;
     private final DepartmentService departmentService;
-    public StudentService(StudentRepository studentRepository, DepartmentService departmentService) {
+    private final Mapper mapper;
+
+    public StudentService(StudentRepository studentRepository,
+                          DepartmentService departmentService, Mapper mapper) {
         this.studentRepository = studentRepository;
         this.departmentService = departmentService;
+        this.mapper = mapper;
     }
+
     @Transactional
-    public Student createStudent(Long departmentId, Student student) {
-        Department dept = departmentService.getDepartmentById(departmentId);
-        if (studentRepository.existsByEmail(student.getEmail())) {
-            throw new IllegalArgumentException("Email already exists");
+    public StudentResponse createStudent(Long departmentId, StudentRequest request) {
+        Department dept = departmentService.findDepartmentById(departmentId);
+        if (studentRepository.existsByEmail(request.email())) {
+            throw new DuplicateResourceException("Email already exists: " + request.email());
         }
-        Student saved = studentRepository.save(student);
+        Student saved = studentRepository.save(mapper.toEntity(request));
         dept.getStudents().add(saved);
-        return saved;
+        return mapper.toResponse(saved);
     }
 
-
-    public List<Student> getAllStudents() {
-        return studentRepository.findAll();
+    public List<StudentResponse> getAllStudents() {
+        return studentRepository.findAll().stream().map(mapper::toResponse).toList();
     }
 
-    public Student getStudentById(Long id) {
-        return studentRepository.findById(id).orElseThrow(() -> new RuntimeException("Id does not exist"));
+    public Student findStudentById(Long id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
     }
 
-    public Student updateStudent(Student updatedStudent , Long id) {
-       if(!studentRepository.existsById(id)) {
-           throw new RuntimeException("Student rollNo does not exist");
-       }
-        Student existing = getStudentById(id);
+    public StudentResponse getStudentById(Long id) {
+        return mapper.toResponse(findStudentById(id));
+    }
 
-        existing.setName(updatedStudent.getName());
-        existing.setEmail(updatedStudent.getEmail());
-        existing.setRollNo(updatedStudent.getRollNo());
+    @Transactional
+    public List<EnrollmentResponse> getEnrollments(Long studentId) {
+        return findStudentById(studentId).getEnrollments().stream().map(mapper::toResponse).toList();
+    }
 
-        return studentRepository.save(existing);
-
+    public StudentResponse updateStudent(Long id, StudentRequest request) {
+        Student existing = findStudentById(id);
+        existing.setName(request.name());
+        existing.setEmail(request.email());
+        existing.setRollNo(request.rollNo());
+        return mapper.toResponse(studentRepository.save(existing));
     }
 
     public void deleteById(Long id) {
-        if(!studentRepository.existsById(id)) {
-            throw new RuntimeException("Id does not exist");
+        if (!studentRepository.existsById(id)) {
+            throw new RuntimeException("Student not found with id: " + id);
         }
         studentRepository.deleteById(id);
     }

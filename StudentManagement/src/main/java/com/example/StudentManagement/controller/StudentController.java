@@ -1,36 +1,53 @@
 package com.example.StudentManagement.controller;
 
+import com.example.StudentManagement.dto.EnrollmentResponse;
+import com.example.StudentManagement.dto.StudentRequest;
+import com.example.StudentManagement.dto.StudentResponse;
 import com.example.StudentManagement.entity.Student;
 import com.example.StudentManagement.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 @RestController
-@RequestMapping("/students")
 public class StudentController {
+
     private final StudentService studentService;
+
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
+
     @PostMapping("/departments/{departmentId}/students")
-    public Student createStudent(@PathVariable Long departmentId, @RequestBody Student student) {
-        return studentService.createStudent(departmentId, student);
+    public StudentResponse createStudent(@PathVariable Long departmentId,
+                                       @Valid @RequestBody StudentRequest request) {
+        return studentService.createStudent(departmentId, request);
     }
-    @GetMapping
-    public List<Student> getAllStudents() {
+
+    @GetMapping("/students")
+    public List<StudentResponse> getAllStudents() {
         return studentService.getAllStudents();
     }
-    @GetMapping("/{id}")
-    public Student getStudentById(@PathVariable Long id) {
+
+    @GetMapping("/students/{id}")
+    public StudentResponse getStudent(@PathVariable Long id) {
         return studentService.getStudentById(id);
     }
-    @PutMapping("/students/{id}")
-    public Student updateStudent(@RequestBody Student student , @PathVariable Long id) {
-        return studentService.updateStudent(student , id);
+
+    @GetMapping("/students/{id}/enrollments")
+    public List<EnrollmentResponse> getEnrollments(@PathVariable Long id) {
+        return studentService.getEnrollments(id);
     }
-    @DeleteMapping("/{id}")
-    public String deleteById(@PathVariable Long id) {
+
+    @PutMapping("/students/{id}")
+    public StudentResponse updateStudent(@PathVariable Long id,
+                                       @Valid @RequestBody StudentRequest request) {
+        return studentService.updateStudent(id, request);
+    }
+
+    @DeleteMapping("/students/{id}")
+    public String deleteStudent(@PathVariable Long id) {
         studentService.deleteById(id);
-        return "Deleted id :" + id;
+        return "Deleted id: " + id;
     }
 }

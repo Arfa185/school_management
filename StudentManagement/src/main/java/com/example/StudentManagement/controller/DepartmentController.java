@@ -1,15 +1,18 @@
 package com.example.StudentManagement.controller;
 
+import com.example.StudentManagement.dto.DepartmentRequest;
+import com.example.StudentManagement.dto.DepartmentResponse;
+import com.example.StudentManagement.dto.StudentResponse;
+import com.example.StudentManagement.dto.TeacherResponse;
 import com.example.StudentManagement.entity.Department;
 import com.example.StudentManagement.entity.Teacher;
 import com.example.StudentManagement.service.DepartmentService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// controller/DepartmentController.java
 @RestController
-@RequestMapping("/departments")
 public class DepartmentController {
 
     private final DepartmentService departmentService;
@@ -17,32 +20,39 @@ public class DepartmentController {
     public DepartmentController(DepartmentService departmentService) {
         this.departmentService = departmentService;
     }
-    @GetMapping("/{id}/teachers")
-    public List<Teacher> getTeachers(@PathVariable Long id) {
-        return departmentService.getDepartmentById(id).getTeachers();
+
+    @PostMapping("/departments")
+    public DepartmentResponse createDepartment(@Valid @RequestBody DepartmentRequest request) {
+        return departmentService.createDepartment(request);
     }
 
-    @PostMapping
-    public Department createDepartment(@RequestBody Department department) {
-        return departmentService.createDepartment(department);
-    }
-
-    @GetMapping
-    public List<Department> getAllDepartments() {
+    @GetMapping("/departments")
+    public List<DepartmentResponse> getAllDepartments() {
         return departmentService.getAllDepartments();
     }
 
-    @GetMapping("/{id}")
-    public Department getDepartmentById(@PathVariable Long id) {
+    @GetMapping("/departments/{id}")
+    public DepartmentResponse getDepartment(@PathVariable Long id) {
         return departmentService.getDepartmentById(id);
     }
 
-    @PutMapping("/{id}")
-    public Department updateDepartment(@PathVariable Long id, @RequestBody Department department) {
-        return departmentService.updateDepartment(id, department);
+    @GetMapping("/departments/{id}/teachers")
+    public List<TeacherResponse> getTeachers(@PathVariable Long id) {
+        return departmentService.getTeachers(id);
     }
 
-    @DeleteMapping("/{id}")
+    @GetMapping("/departments/{id}/students")
+    public List<StudentResponse> getStudents(@PathVariable Long id) {
+        return departmentService.getStudents(id);
+    }
+
+    @PutMapping("/departments/{id}")
+    public DepartmentResponse updateDepartment(@PathVariable Long id,
+                                              @Valid @RequestBody DepartmentRequest request) {
+        return departmentService.updateDepartment(id, request);
+    }
+
+    @DeleteMapping("/departments/{id}")
     public String deleteDepartment(@PathVariable Long id) {
         departmentService.deleteDepartment(id);
         return "Deleted id: " + id;

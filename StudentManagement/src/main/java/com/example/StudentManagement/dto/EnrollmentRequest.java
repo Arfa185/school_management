@@ -1,4 +1,5 @@
 package com.example.StudentManagement.dto;
 
-public record EnrollmentRequest(Long studentId, Long courseId, String grade) {
-}
+import jakarta.validation.constraints.NotBlank;
+
+public record EnrollmentRequest(@NotBlank String grade) {}

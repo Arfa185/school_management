@@ -1,15 +1,15 @@
 package com.example.StudentManagement.controller;
 
 import com.example.StudentManagement.dto.EnrollmentRequest;
+import com.example.StudentManagement.dto.EnrollmentResponse;
 import com.example.StudentManagement.entity.Enrollment;
 import com.example.StudentManagement.service.EnrollmentService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// controller/EnrollmentController.java
 @RestController
-@RequestMapping("/enrollments")
 public class EnrollmentController {
 
     private final EnrollmentService enrollmentService;
@@ -18,27 +18,30 @@ public class EnrollmentController {
         this.enrollmentService = enrollmentService;
     }
 
-    @PostMapping
-    public Enrollment enroll(@RequestBody EnrollmentRequest request) {
-        return enrollmentService.enroll(request);
+    @PostMapping("/students/{studentId}/courses/{courseId}/enrollments")
+    public EnrollmentResponse enroll(@PathVariable Long studentId,
+                                     @PathVariable Long courseId,
+                                    @Valid @RequestBody EnrollmentRequest request) {
+        return enrollmentService.enroll(studentId, courseId, request);
     }
 
-    @GetMapping
-    public List<Enrollment> getAllEnrollments() {
+    @GetMapping("/enrollments")
+    public List<EnrollmentResponse> getAllEnrollments() {
         return enrollmentService.getAllEnrollments();
     }
 
-    @GetMapping("/{id}")
-    public Enrollment getEnrollmentById(@PathVariable Long id) {
+    @GetMapping("/enrollments/{id}")
+    public EnrollmentResponse getEnrollment(@PathVariable Long id) {
         return enrollmentService.getEnrollmentById(id);
     }
 
-    @PutMapping("/{id}/grade")
-    public Enrollment updateGrade(@PathVariable Long id, @RequestParam String grade) {
+    @PutMapping("/enrollments/{id}/grade")
+    public EnrollmentResponse updateGrade(@PathVariable Long id,
+                                        @Valid @RequestParam String grade) {
         return enrollmentService.updateGrade(id, grade);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/enrollments/{id}")
     public String deleteEnrollment(@PathVariable Long id) {
         enrollmentService.deleteEnrollment(id);
         return "Deleted id: " + id;

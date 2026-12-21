@@ -1,13 +1,16 @@
 package com.example.StudentManagement.controller;
 
+import com.example.StudentManagement.dto.CourseResponse;
+import com.example.StudentManagement.dto.TeacherRequest;
+import com.example.StudentManagement.dto.TeacherResponse;
 import com.example.StudentManagement.entity.Teacher;
 import com.example.StudentManagement.service.TeacherService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/teachers")
 public class TeacherController {
 
     private final TeacherService teacherService;
@@ -17,26 +20,33 @@ public class TeacherController {
     }
 
     @PostMapping("/departments/{departmentId}/teachers")
-    public Teacher createTeacher(@PathVariable Long departmentId, @RequestBody Teacher teacher) {
-        return teacherService.createTeacher(departmentId, teacher);
+    public TeacherResponse createTeacher(@PathVariable Long departmentId,
+                                         @Valid @RequestBody TeacherRequest request) {
+        return teacherService.createTeacher(departmentId, request);
     }
 
-    @GetMapping
-    public List<Teacher> getAllTeachers() {
+    @GetMapping("/teachers")
+    public List<TeacherResponse> getAllTeachers() {
         return teacherService.getAllTeachers();
     }
 
-    @GetMapping("/{id}")
-    public Teacher getTeacherById(@PathVariable Long id) {
+    @GetMapping("/teachers/{id}")
+    public TeacherResponse getTeacher(@PathVariable Long id) {
         return teacherService.getTeacherById(id);
     }
 
-    @PutMapping("/{id}")
-    public Teacher updateTeacher(@PathVariable Long id, @RequestBody Teacher teacher) {
-        return teacherService.updateTeacher(id, teacher);
+    @GetMapping("/teachers/{id}/courses")
+    public List<CourseResponse> getCourses(@PathVariable Long id) {
+        return teacherService.getCourses(id);
     }
 
-    @DeleteMapping("/{id}")
+    @PutMapping("/teachers/{id}")
+    public TeacherResponse updateTeacher(@PathVariable Long id,
+                                       @Valid @RequestBody TeacherRequest request) {
+        return teacherService.updateTeacher(id, request);
+    }
+
+    @DeleteMapping("/teachers/{id}")
     public String deleteTeacher(@PathVariable Long id) {
         teacherService.deleteTeacher(id);
         return "Deleted id: " + id;
