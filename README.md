@@ -17,72 +17,14 @@ DTOs (request and response records) with a mapper, so entities are never returne
 N+1 query problem identified with show-sql and reduced using @BatchSize
 Global exception handling with @RestControllerAdvice (404, 409, 400)
 Input validation with Jakarta Validation (@NotBlank, @Email, @Positive)
-Duplicate enrollment check (a student cannot enroll in the same course twice)
-ER Diagram
-has
-has
-teaches
-has
-has
-DEPARTMENT
-bigint
-id
-PK
-string
-name
-string
-hod_name
-TEACHER
-bigint
-id
-PK
-string
-name
+Duplicate enrollment check (a student cannot enroll in the same course twice)ame
 string
 email
 string
 subject
 bigint
-department_id
-FK
-STUDENT
-bigint
-id
-PK
-string
-name
-string
-email
-string
-roll_no
-bigint
-department_id
-FK
-COURSE
-bigint
-id
-PK
-string
-title
-string
-code
-int
-credits
-bigint
-teacher_id
-FK
-ENROLLMENT
-bigint
-id
-PK
-string
-grade
-bigint
-student_id
-FK
-bigint
-course_id
-FK
+
+
 
 Every table also has created_at and updated_at columns, inherited from BaseEntity.
 
