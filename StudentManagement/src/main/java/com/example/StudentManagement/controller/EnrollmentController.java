@@ -5,6 +5,8 @@ import com.example.StudentManagement.dto.EnrollmentResponse;
 import com.example.StudentManagement.entity.Enrollment;
 import com.example.StudentManagement.service.EnrollmentService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,31 +21,32 @@ public class EnrollmentController {
     }
 
     @PostMapping("/students/{studentId}/courses/{courseId}/enrollments")
-    public EnrollmentResponse enroll(@PathVariable Long studentId,
-                                     @PathVariable Long courseId,
-                                    @Valid @RequestBody EnrollmentRequest request) {
-        return enrollmentService.enroll(studentId, courseId, request);
+    public ResponseEntity<EnrollmentResponse> enroll(@PathVariable Long studentId,
+                                                     @PathVariable Long courseId,
+                                                     @Valid @RequestBody EnrollmentRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(enrollmentService.enroll(studentId, courseId, request));
     }
 
     @GetMapping("/enrollments")
-    public List<EnrollmentResponse> getAllEnrollments() {
-        return enrollmentService.getAllEnrollments();
+    public ResponseEntity<List<EnrollmentResponse>> getAllEnrollments() {
+        return ResponseEntity.ok(enrollmentService.getAllEnrollments());
     }
 
     @GetMapping("/enrollments/{id}")
-    public EnrollmentResponse getEnrollment(@PathVariable Long id) {
-        return enrollmentService.getEnrollmentById(id);
+    public ResponseEntity<EnrollmentResponse> getEnrollment(@PathVariable Long id) {
+        return ResponseEntity.ok(enrollmentService.getEnrollmentById(id));
     }
 
     @PutMapping("/enrollments/{id}/grade")
-    public EnrollmentResponse updateGrade(@PathVariable Long id,
-                                        @Valid @RequestParam String grade) {
-        return enrollmentService.updateGrade(id, grade);
+    public ResponseEntity<EnrollmentResponse> updateGrade(@PathVariable Long id,
+                                                          @RequestParam String grade) {
+        return ResponseEntity.ok(enrollmentService.updateGrade(id, grade));
     }
 
     @DeleteMapping("/enrollments/{id}")
-    public String deleteEnrollment(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteEnrollment(@PathVariable Long id) {
         enrollmentService.deleteEnrollment(id);
-        return "Deleted id: " + id;
+        return ResponseEntity.noContent().build();
     }
 }

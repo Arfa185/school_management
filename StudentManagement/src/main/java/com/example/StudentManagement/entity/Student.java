@@ -26,7 +26,7 @@ public class Student extends BaseEntity {
 
         @OneToMany(fetch = FetchType.LAZY)
         @JoinColumn(name = "student_id")
-        @BatchSize(size = 10)
+        @BatchSize(size = 5)
         private List<Enrollment> enrollments = new ArrayList<>();
 }
 

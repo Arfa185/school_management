@@ -23,12 +23,12 @@ public class Department extends BaseEntity {
 
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
-    @BatchSize(size = 10)
+    @BatchSize(size = 5)
     private List<Teacher> teachers = new ArrayList<>();
 
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
-    @BatchSize(size = 10)
+    @BatchSize(size = 5)
     private List<Student> students = new ArrayList<>();
 
 }

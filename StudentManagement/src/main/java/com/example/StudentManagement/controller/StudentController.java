@@ -6,6 +6,8 @@ import com.example.StudentManagement.dto.StudentResponse;
 import com.example.StudentManagement.entity.Student;
 import com.example.StudentManagement.service.StudentService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,35 +21,36 @@ public class StudentController {
     }
 
     @PostMapping("/departments/{departmentId}/students")
-    public StudentResponse createStudent(@PathVariable Long departmentId,
-                                       @Valid @RequestBody StudentRequest request) {
-        return studentService.createStudent(departmentId, request);
+    public ResponseEntity<StudentResponse> createStudent(@PathVariable Long departmentId,
+                                                         @Valid @RequestBody StudentRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(studentService.createStudent(departmentId, request));
     }
 
     @GetMapping("/students")
-    public List<StudentResponse> getAllStudents() {
-        return studentService.getAllStudents();
+    public ResponseEntity<List<StudentResponse>> getAllStudents() {
+        return ResponseEntity.ok(studentService.getAllStudents());
     }
 
     @GetMapping("/students/{id}")
-    public StudentResponse getStudent(@PathVariable Long id) {
-        return studentService.getStudentById(id);
+    public ResponseEntity<StudentResponse> getStudent(@PathVariable Long id) {
+        return ResponseEntity.ok(studentService.getStudentById(id));
     }
 
     @GetMapping("/students/{id}/enrollments")
-    public List<EnrollmentResponse> getEnrollments(@PathVariable Long id) {
-        return studentService.getEnrollments(id);
+    public ResponseEntity<List<EnrollmentResponse>> getEnrollments(@PathVariable Long id) {
+        return ResponseEntity.ok(studentService.getEnrollments(id));
     }
 
     @PutMapping("/students/{id}")
-    public StudentResponse updateStudent(@PathVariable Long id,
-                                       @Valid @RequestBody StudentRequest request) {
-        return studentService.updateStudent(id, request);
+    public ResponseEntity<StudentResponse> updateStudent(@PathVariable Long id,
+                                                         @Valid @RequestBody StudentRequest request) {
+        return ResponseEntity.ok(studentService.updateStudent(id, request));
     }
 
     @DeleteMapping("/students/{id}")
-    public String deleteStudent(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
         studentService.deleteById(id);
-        return "Deleted id: " + id;
+        return ResponseEntity.noContent().build();
     }
 }
