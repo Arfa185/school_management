@@ -3,6 +3,7 @@ package com.example.StudentManagement.exceptions;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -51,5 +52,9 @@ public class GlobalExceptionHandler {
         ValidationErrorResponse body = new ValidationErrorResponse(
                 400, "Bad Request", errors, LocalDateTime.now());
         return ResponseEntity.badRequest().body(body);
+    }
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleBadCredentials(BadCredentialsException ex) {
+        return build(HttpStatus.UNAUTHORIZED, "Invalid username or password");
     }
 }

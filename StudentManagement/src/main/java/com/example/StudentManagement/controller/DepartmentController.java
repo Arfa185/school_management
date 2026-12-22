@@ -37,8 +37,6 @@ public class DepartmentController {
         return ResponseEntity.ok(departmentService.getDepartmentById(id));
     }
 
-
-
     @GetMapping("/departments/{id}/teachers")
     public ResponseEntity<List<TeacherResponse>> getTeachers(@PathVariable Long id) {
         return ResponseEntity.ok(departmentService.getTeachers(id));
