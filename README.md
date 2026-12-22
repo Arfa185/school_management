@@ -164,6 +164,6 @@ Unique constraint on (student_id, course_id) in the enrollment table
 Docker and Docker Compose
 CI with GitHub Actions
 Deployment
-Author
 
+Author
 Arfa Anjum
