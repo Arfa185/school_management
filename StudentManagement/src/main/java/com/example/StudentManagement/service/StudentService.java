@@ -9,6 +9,8 @@ import com.example.StudentManagement.exceptions.DuplicateResourceException;
 import com.example.StudentManagement.mapper.Mapper;
 import com.example.StudentManagement.repository.StudentRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -37,8 +39,8 @@ public class StudentService {
         return mapper.toResponse(saved);
     }
 
-    public List<StudentResponse> getAllStudents() {
-        return studentRepository.findAll().stream().map(mapper::toResponse).toList();
+    public Page<StudentResponse> getAllStudents(Pageable pageable) {
+        return studentRepository.findAll(pageable).map(mapper::toResponse);
     }
 
     public Student findStudentById(Long id) {

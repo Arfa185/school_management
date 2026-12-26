@@ -6,6 +6,9 @@ import com.example.StudentManagement.dto.StudentResponse;
 import com.example.StudentManagement.entity.Student;
 import com.example.StudentManagement.service.StudentService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,8 +31,8 @@ public class StudentController {
     }
 
     @GetMapping("/students")
-    public ResponseEntity<List<StudentResponse>> getAllStudents() {
-        return ResponseEntity.ok(studentService.getAllStudents());
+    public ResponseEntity<Page<StudentResponse>> getAllStudents(@PageableDefault(size = 10) Pageable pageable) {
+        return ResponseEntity.ok(studentService.getAllStudents(pageable));
     }
 
     @GetMapping("/students/{id}")
