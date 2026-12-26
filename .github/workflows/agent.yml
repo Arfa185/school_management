@@ -28,11 +28,9 @@ jobs:
           USE_GITHUB_TOKEN: "true"
           MODEL: google/${{ vars.GEMINI_MODEL }}
           PROMPT: |
-            Work in the StudentManagement folder.
+            Work only in the StudentManagement folder.
             Task: ${{ github.event.issue.title }}
             ${{ github.event.issue.body }}
-            1. Implement the task.
-            2. Add JUnit 5 + Mockito tests in files ending with ServiceTest.
-            3. Run: bash mvnw test -Dtest='*ServiceTest' and fix failures.
-            4. Summarize changes, test results and risks.
-            Never weaken a test to make it pass.
+            Read only the files needed for this task.
+            Check it with: bash mvnw compile
+            Summarize your changes
