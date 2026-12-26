@@ -20,14 +20,14 @@ jobs:
       - run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - uses: anomalyco/opencode/github@latest
+      - run: npm install -g opencode-ai@1.19.6
+      - run: opencode github run
         env:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          model: google/${{ vars.GEMINI_MODEL }}
-          use_github_token: true
-          prompt: |
+          USE_GITHUB_TOKEN: "true"
+          MODEL: google/${{ vars.GEMINI_MODEL }}
+          PROMPT: |
             Work in the StudentManagement folder.
             Task: ${{ github.event.issue.title }}
             ${{ github.event.issue.body }}
