@@ -1,0 +1,38 @@
+name: ai-agent
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  agent:
+    if: github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: anomalyco/opencode/github@latest
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          model: google/${{ vars.GEMINI_MODEL }}
+          use_github_token: true
+          prompt: |
+            Work in the StudentManagement folder.
+            Task: ${{ github.event.issue.title }}
+            ${{ github.event.issue.body }}
+            1. Implement the task.
+            2. Add JUnit 5 + Mockito tests in files ending with ServiceTest.
+            3. Run: bash mvnw test -Dtest='*ServiceTest' and fix failures.
+            4. Summarize changes, test results and risks.
+            Never weaken a test to make it pass.
