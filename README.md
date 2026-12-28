@@ -411,7 +411,6 @@ You can test the REST APIs using Postman.
 
 ## Planned Improvements
 
-- Swagger / OpenAPI API documentation
 - Unit testing with JUnit and Mockito
 - Database-level unique constraint on `(student_id, course_id)` to enforce enrollment uniqueness
 - Docker and Docker Compose support
